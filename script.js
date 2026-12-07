@@ -79,6 +79,15 @@ const I18N = {
     "proj.nexus.role": "Роль: Разработка с нуля: Swift 6 и SwiftUI, окно AppKit точно по вырезу, пружинные анимации, тесты геометрии.",
     "proj.prestige.text": "Система управления IELTS-академией: студенты, группы, расписание, журнал занятий, домашние задания, mock-тесты, финансы и долги, заявки. «Радар риска» показывает, кто может уйти, а Telegram-бот сообщает родителям главное.",
     "proj.prestige.role": "Роль: Архитектура и разработка с нуля: React 19 и TypeScript, Supabase Postgres с RLS (права проверяет база), 7 ролей, Edge-функции, Telegram-бот, RU/UZ/EN, тесты Vitest и pgTAP.",
+    "proj.cavalier.alt": "CAVALIER - магазин мужской одежды",
+    "proj.marmohub.alt": "Marmo Hub - склад, поиск по сети партнёров и запросы (демо-данные)",
+    "proj.marmo.alt": "MARMO - сайт элитной плитки",
+    "proj.auside.alt": "AUSIDE - B2B фурнитура",
+    "proj.worldy.alt": "WORLDY - Atlas Journey",
+    "proj.nexus.alt": "NEXUS - остров на вырезе MacBook: компактный и раскрытый плеер",
+    "proj.prestige.alt": "Prestige Academy - кабинет директора: студенты, посещаемость, платежи и долги",
+    "proj.open": "Открыть",
+    "term.hint": "Терминал (Ctrl + ~ или ⌘ + K)",
     "proj.private": "Код закрыт",
     "security.label": "БЕЗОПАСНОСТЬ",
     "security.title1": "Код, который",
@@ -211,6 +220,15 @@ const I18N = {
     "proj.nexus.role": "Role: Built from scratch: Swift 6 and SwiftUI, an AppKit window fitted to the notch, spring animations, geometry tests.",
     "proj.prestige.text": "An IELTS academy management system: students, groups, timetable, lesson journal, homework, mock tests, finance and debts, leads. A risk radar shows who may drop out, and a Telegram bot keeps parents informed.",
     "proj.prestige.role": "Role: Architecture & development from scratch: React 19 and TypeScript, Supabase Postgres with RLS (permissions enforced by the database), 7 roles, Edge Functions, Telegram bot, RU/UZ/EN, Vitest and pgTAP tests.",
+    "proj.cavalier.alt": "CAVALIER - menswear online store",
+    "proj.marmohub.alt": "Marmo Hub - stock, partner network search and requests (demo data)",
+    "proj.marmo.alt": "MARMO - premium tile website",
+    "proj.auside.alt": "AUSIDE - B2B hardware catalog",
+    "proj.worldy.alt": "WORLDY - Atlas Journey",
+    "proj.nexus.alt": "NEXUS - island on the MacBook notch: compact and expanded player",
+    "proj.prestige.alt": "Prestige Academy - director dashboard: students, attendance, payments and debts",
+    "proj.open": "Open",
+    "term.hint": "Terminal (Ctrl + ~ or ⌘ + K)",
     "proj.private": "Private code",
     "security.label": "SECURITY",
     "security.title1": "Code that",
@@ -278,6 +296,11 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll("[data-i18n-open]").forEach((el) => {
+    el.setAttribute("aria-label", `${t("proj.open")} ${el.dataset.i18nOpen}`);
   });
   document.querySelectorAll("[data-lang]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.getAttribute("data-lang") === currentLang);
