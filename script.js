@@ -21,7 +21,7 @@ const I18N = {
     "about.c1.title": "Full-Stack",
     "about.c1.text": "Архитектура клиентской и серверной части: React/Next.js, Node.js/Python, REST & GraphQL API и масштабируемые БД.",
     "about.c2.title": "Коммерческие продукты",
-    "about.c2.text": "Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY: живые проекты для бизнеса — интернет-магазин, B2B-система для сети магазинов, каталоги с админ-панелью.",
+    "about.c2.text": "Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: живые проекты — интернет-магазин, B2B-система для сети магазинов, каталоги с админ-панелью, система управления академией.",
     "about.c3.title": "DevSecOps & Поставка",
     "about.c3.text": "CI/CD автоматизация, контейнеризация Docker, безопасный деплой на VPS/Cloud и мониторинг доступности.",
     "about.c4.title": "Cybersecurity & AppSec",
@@ -77,6 +77,8 @@ const I18N = {
     "proj.marmohub.role": "Роль: Архитектура и разработка: Telegram Mini App на React, Supabase Postgres с RLS, Edge-функции, вход через Telegram, RU/UZ.",
     "proj.nexus.text": "Нативное приложение macOS: «остров» на вырезе MacBook в духе Dynamic Island. Показывает текущий трек из Apple Music, Spotify и YouTube, управляет воспроизведением и громкостью.",
     "proj.nexus.role": "Роль: Разработка с нуля: Swift 6 и SwiftUI, окно AppKit точно по вырезу, пружинные анимации, тесты геометрии.",
+    "proj.prestige.text": "Система управления IELTS-академией: студенты, группы, расписание, журнал занятий, домашние задания, mock-тесты, финансы и долги, заявки. «Радар риска» показывает, кто может уйти, а Telegram-бот сообщает родителям главное.",
+    "proj.prestige.role": "Роль: Архитектура и разработка с нуля: React 19 и TypeScript, Supabase Postgres с RLS (права проверяет база), 7 ролей, Edge-функции, Telegram-бот, RU/UZ/EN, тесты Vitest и pgTAP.",
     "proj.private": "Код закрыт",
     "security.label": "БЕЗОПАСНОСТЬ",
     "security.title1": "Код, который",
@@ -113,7 +115,7 @@ const I18N = {
     "faq.3.q": "Чем ценно сочетание Full-Stack + Кибербезопасность?",
     "faq.3.a": "Приложения создаются безопасными с самого первого дня («Secure by Design»). Это исключает критические уязвимости, утечки данных, взлом аккаунтов и избавляет от необходимости дорогостоящих переделок после релиза.",
     "faq.4.q": "Есть ли коммерческий опыт?",
-    "faq.4.a": "Да, среди публичных работ — Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE и WORLDY. Реализован полный цикл от проектирования до развертывания в продакшене.",
+    "faq.4.a": "Да, среди публичных работ — Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY и Prestige Academy. Реализован полный цикл от проектирования до развертывания в продакшене.",
     "contact.label": "КОНТАКТ",
     "contact.title": "Напиши мне",
     "contact.sub": "Разработка Full-Stack проектов, аудит безопасности или сотрудничество в команде. Выберите удобный канал.",
@@ -151,7 +153,7 @@ const I18N = {
     "about.c1.title": "Full-Stack",
     "about.c1.text": "End-to-end architecture: React/Next.js, Node.js/Python, high-performance REST & GraphQL APIs, and scalable databases.",
     "about.c2.title": "Commercial Products",
-    "about.c2.text": "Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY: live products for real businesses — an online store, a B2B system for a retail network, catalogs with admin panels.",
+    "about.c2.text": "Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: live products — an online store, a B2B system for a retail network, catalogs with admin panels, an academy management system.",
     "about.c3.title": "DevSecOps & Delivery",
     "about.c3.text": "CI/CD pipelines, Docker containerization, hardened VPS/Cloud deployments, and production monitoring.",
     "about.c4.title": "Cybersecurity & AppSec",
@@ -207,6 +209,8 @@ const I18N = {
     "proj.marmohub.role": "Role: Architecture & development: React Telegram Mini App, Supabase Postgres with RLS, Edge Functions, Telegram sign-in, RU/UZ.",
     "proj.nexus.text": "Native macOS app: an island on the MacBook notch in the spirit of Dynamic Island. Shows the current track from Apple Music, Spotify, and YouTube, with playback and volume controls.",
     "proj.nexus.role": "Role: Built from scratch: Swift 6 and SwiftUI, an AppKit window fitted to the notch, spring animations, geometry tests.",
+    "proj.prestige.text": "An IELTS academy management system: students, groups, timetable, lesson journal, homework, mock tests, finance and debts, leads. A risk radar shows who may drop out, and a Telegram bot keeps parents informed.",
+    "proj.prestige.role": "Role: Architecture & development from scratch: React 19 and TypeScript, Supabase Postgres with RLS (permissions enforced by the database), 7 roles, Edge Functions, Telegram bot, RU/UZ/EN, Vitest and pgTAP tests.",
     "proj.private": "Private code",
     "security.label": "SECURITY",
     "security.title1": "Code that",
@@ -243,7 +247,7 @@ const I18N = {
     "faq.3.q": "Why is the Full-Stack + Cybersecurity combination valuable?",
     "faq.3.a": "Applications are built 'Secure by Design' from day one. This prevents data leaks, account takeovers, and injection vulnerabilities, eliminating expensive emergency refactoring post-launch.",
     "faq.4.q": "Do you have commercial experience?",
-    "faq.4.a": "Yes, public examples include Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, and WORLDY, covering the full product lifecycle from architecture to production deployment.",
+    "faq.4.a": "Yes, public examples include Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY, and Prestige Academy, covering the full product lifecycle from architecture to production deployment.",
     "contact.label": "CONTACT",
     "contact.title": "Write me",
     "contact.sub": "Full-Stack project development, security audits, or joining a high-impact team. Choose your channel.",
@@ -556,14 +560,15 @@ Engineering secure, high-performance web applications end-to-end: from scalable 
 <strong>3. MARMO:</strong> Tile &amp; porcelain catalog with calculator and admin panel · <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">https://marmo.uz</a><br>
 <strong>4. AUSIDE:</strong> B2B hardware &amp; wholesale catalog platform · <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">https://auside.netlify.app</a><br>
 <strong>5. WORLDY:</strong> Interactive world discovery platform · <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">https://worldy-global.netlify.app</a><br>
-<strong>6. NEXUS:</strong> Native macOS notch island app (Swift, SwiftUI)`,
+<strong>6. NEXUS:</strong> Native macOS notch island app (Swift, SwiftUI)<br>
+<strong>7. PRESTIGE ACADEMY:</strong> IELTS academy management system (React, Supabase) · <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">https://prestige-ielts-green.vercel.app</a>`,
 
     cv: () => `<strong>Amirjon Tursunov — CV Summary</strong><br>
 Role: Middle Full-Stack Developer &amp; Cybersecurity Specialist<br>
 Location: Tashkent, Uzbekistan<br>
 Core Competencies: Full-Stack Engineering, Secure Software Architecture (DevSecOps), AppSec Audits<br>
 Stack: React, Next.js, TypeScript, Node.js, Python, PostgreSQL, Docker, OWASP Top 10, Burp Suite<br>
-Key Projects: <a href="https://cavalier.uz" target="_blank" rel="noopener noreferrer" class="term-link">CAVALIER</a>, <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO HUB</a>, <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO (marmo.uz)</a>, <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">AUSIDE</a>, <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">WORLDY</a>, NEXUS (macOS)<br>
+Key Projects: <a href="https://cavalier.uz" target="_blank" rel="noopener noreferrer" class="term-link">CAVALIER</a>, <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO HUB</a>, <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO (marmo.uz)</a>, <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">AUSIDE</a>, <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">WORLDY</a>, NEXUS (macOS), <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">PRESTIGE ACADEMY</a><br>
 Telegram: <a href="https://t.me/amirjondev" target="_blank" rel="noopener noreferrer" class="term-link">@amirjondev</a> · Email: <a href="mailto:tursunov.amir701@gmail.com" class="term-link">tursunov.amir701@gmail.com</a><br>
 <em>Contact via Telegram to request full PDF CV or discuss opportunities.</em>`,
 
