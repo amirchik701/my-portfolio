@@ -21,7 +21,7 @@ const I18N = {
     "about.c1.title": "Full-Stack",
     "about.c1.text": "Архитектура клиентской и серверной части: React/Next.js, Node.js/Python, REST & GraphQL API и масштабируемые БД.",
     "about.c2.title": "Коммерческие продукты",
-    "about.c2.text": "Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: живые проекты — интернет-магазин, B2B-система для сети магазинов, каталоги с админ-панелью, система управления академией.",
+    "about.c2.text": "Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: живые проекты — B2B-система для сети магазинов, каталоги с админ-панелью, система управления академией.",
     "about.c3.title": "DevSecOps & Поставка",
     "about.c3.text": "CI/CD автоматизация, контейнеризация Docker, безопасный деплой на VPS/Cloud и мониторинг доступности.",
     "about.c4.title": "Cybersecurity & AppSec",
@@ -88,6 +88,7 @@ const I18N = {
     "proj.prestige.alt": "Prestige Academy - кабинет директора: студенты, посещаемость, платежи и долги",
     "proj.open": "Открыть",
     "term.hint": "Терминал (Ctrl + ~ или ⌘ + K)",
+    "top.hint": "Наверх",
     "proj.private": "Код закрыт",
     "security.label": "БЕЗОПАСНОСТЬ",
     "security.title1": "Код, который",
@@ -124,7 +125,7 @@ const I18N = {
     "faq.3.q": "Чем ценно сочетание Full-Stack + Кибербезопасность?",
     "faq.3.a": "Приложения создаются безопасными с самого первого дня («Secure by Design»). Это исключает критические уязвимости, утечки данных, взлом аккаунтов и избавляет от необходимости дорогостоящих переделок после релиза.",
     "faq.4.q": "Есть ли коммерческий опыт?",
-    "faq.4.a": "Да, среди публичных работ — Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY и Prestige Academy. Реализован полный цикл от проектирования до развертывания в продакшене.",
+    "faq.4.a": "Да, среди публичных работ — Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY и Prestige Academy. Реализован полный цикл от проектирования до развертывания в продакшене.",
     "contact.label": "КОНТАКТ",
     "contact.title": "Напиши мне",
     "contact.sub": "Разработка Full-Stack проектов, аудит безопасности или сотрудничество в команде. Выберите удобный канал.",
@@ -162,7 +163,7 @@ const I18N = {
     "about.c1.title": "Full-Stack",
     "about.c1.text": "End-to-end architecture: React/Next.js, Node.js/Python, high-performance REST & GraphQL APIs, and scalable databases.",
     "about.c2.title": "Commercial Products",
-    "about.c2.text": "Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: live products — an online store, a B2B system for a retail network, catalogs with admin panels, an academy management system.",
+    "about.c2.text": "Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: live products — a B2B system for a retail network, catalogs with admin panels, an academy management system.",
     "about.c3.title": "DevSecOps & Delivery",
     "about.c3.text": "CI/CD pipelines, Docker containerization, hardened VPS/Cloud deployments, and production monitoring.",
     "about.c4.title": "Cybersecurity & AppSec",
@@ -229,6 +230,7 @@ const I18N = {
     "proj.prestige.alt": "Prestige Academy - director dashboard: students, attendance, payments and debts",
     "proj.open": "Open",
     "term.hint": "Terminal (Ctrl + ~ or ⌘ + K)",
+    "top.hint": "Back to top",
     "proj.private": "Private code",
     "security.label": "SECURITY",
     "security.title1": "Code that",
@@ -265,7 +267,7 @@ const I18N = {
     "faq.3.q": "Why is the Full-Stack + Cybersecurity combination valuable?",
     "faq.3.a": "Applications are built 'Secure by Design' from day one. This prevents data leaks, account takeovers, and injection vulnerabilities, eliminating expensive emergency refactoring post-launch.",
     "faq.4.q": "Do you have commercial experience?",
-    "faq.4.a": "Yes, public examples include Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY, and Prestige Academy, covering the full product lifecycle from architecture to production deployment.",
+    "faq.4.a": "Yes, public examples include Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY, and Prestige Academy, covering the full product lifecycle from architecture to production deployment.",
     "contact.label": "CONTACT",
     "contact.title": "Write me",
     "contact.sub": "Full-Stack project development, security audits, or joining a high-impact team. Choose your channel.",
@@ -307,6 +309,8 @@ function applyLang() {
   });
   const langLabel = document.getElementById("langBtnLabel");
   if (langLabel) langLabel.textContent = currentLang.toUpperCase();
+  const langMobileLabel = document.getElementById("langMobileLabel");
+  if (langMobileLabel) langMobileLabel.textContent = currentLang.toUpperCase();
   document.title = currentLang === "en"
     ? "Amirjon Tursunov · Middle Full-Stack Developer & Cybersecurity Specialist"
     : "Амирджон Турсунов · Middle Full-Stack Developer & Cybersecurity Specialist";
@@ -343,6 +347,12 @@ applyLang();
 
 document.getElementById("themeToggle")?.addEventListener("click", toggleTheme);
 document.getElementById("themeToggleMobile")?.addEventListener("click", toggleTheme);
+
+document.getElementById("langToggleMobile")?.addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "ru" : "en";
+  localStorage.setItem("lang", currentLang);
+  applyLang();
+});
 
 const langBtn = document.getElementById("langBtn");
 const langMenu = document.getElementById("langMenu");
@@ -578,20 +588,19 @@ Engineering secure, high-performance web applications end-to-end: from scalable 
 <strong>Cybersecurity &amp; AppSec:</strong> Web App Penetration Testing, OWASP Top 10 Hardening, Vulnerability Assessment (SAST/DAST), Auth (JWT, OAuth2, RBAC), Secrets Management, CSP, Network &amp; Linux Hardening.<br>
 <strong>DevOps &amp; Tools:</strong> Docker, Git / GitHub Actions (CI/CD), Linux/Bash, Nginx, Postman, Burp Suite, Cloud/VPS Deployment.`,
 
-    projects: () => `<strong>1. CAVALIER:</strong> Menswear online store (Next.js, Telegram) · <a href="https://cavalier.uz" target="_blank" rel="noopener noreferrer" class="term-link">https://cavalier.uz</a><br>
-<strong>2. MARMO HUB:</strong> B2B warehouse system for tile stores (Telegram Mini App) · <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">https://marmo-hub.uz</a><br>
-<strong>3. MARMO:</strong> Tile &amp; porcelain catalog with calculator and admin panel · <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">https://marmo.uz</a><br>
-<strong>4. AUSIDE:</strong> B2B hardware &amp; wholesale catalog platform · <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">https://auside.netlify.app</a><br>
-<strong>5. WORLDY:</strong> Interactive world discovery platform · <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">https://worldy-global.netlify.app</a><br>
-<strong>6. NEXUS:</strong> Native macOS notch island app (Swift, SwiftUI)<br>
-<strong>7. PRESTIGE ACADEMY:</strong> IELTS academy management system (React, Supabase) · <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">https://prestige-ielts-green.vercel.app</a>`,
+    projects: () => `<strong>1. MARMO HUB:</strong> B2B warehouse system for tile stores (Telegram Mini App) · <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">https://marmo-hub.uz</a><br>
+<strong>2. MARMO:</strong> Tile &amp; porcelain catalog with calculator and admin panel · <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">https://marmo.uz</a><br>
+<strong>3. AUSIDE:</strong> B2B hardware &amp; wholesale catalog platform · <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">https://auside.netlify.app</a><br>
+<strong>4. WORLDY:</strong> Interactive world discovery platform · <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">https://worldy-global.netlify.app</a><br>
+<strong>5. NEXUS:</strong> Native macOS notch island app (Swift, SwiftUI)<br>
+<strong>6. PRESTIGE ACADEMY:</strong> IELTS academy management system (React, Supabase) · <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">https://prestige-ielts-green.vercel.app</a>`,
 
     cv: () => `<strong>Amirjon Tursunov — CV Summary</strong><br>
 Role: Middle Full-Stack Developer &amp; Cybersecurity Specialist<br>
 Location: Tashkent, Uzbekistan<br>
 Core Competencies: Full-Stack Engineering, Secure Software Architecture (DevSecOps), AppSec Audits<br>
 Stack: React, Next.js, TypeScript, Node.js, Python, PostgreSQL, Docker, OWASP Top 10, Burp Suite<br>
-Key Projects: <a href="https://cavalier.uz" target="_blank" rel="noopener noreferrer" class="term-link">CAVALIER</a>, <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO HUB</a>, <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO (marmo.uz)</a>, <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">AUSIDE</a>, <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">WORLDY</a>, NEXUS (macOS), <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">PRESTIGE ACADEMY</a><br>
+Key Projects: <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO HUB</a>, <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO (marmo.uz)</a>, <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">AUSIDE</a>, <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">WORLDY</a>, NEXUS (macOS), <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">PRESTIGE ACADEMY</a><br>
 Telegram: <a href="https://t.me/amirjondev" target="_blank" rel="noopener noreferrer" class="term-link">@amirjondev</a> · Email: <a href="mailto:tursunov.amir701@gmail.com" class="term-link">tursunov.amir701@gmail.com</a><br>
 <em>Contact via Telegram to request full PDF CV or discuss opportunities.</em>`,
 
@@ -630,12 +639,16 @@ Telegram: <a href="https://t.me/amirjondev" target="_blank" rel="noopener norefe
     },
   };
 
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
   function printTerm(content, isInput = false) {
     if (!content && !isInput) return;
     const line = document.createElement("div");
     line.className = "term-line";
     if (isInput) {
-      line.innerHTML = `<span class="term-prompt">guest@amirjondev:~$</span> ${content.replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
+      line.innerHTML = `<span class="term-prompt">guest@amirjondev:~$</span> ${escapeHtml(content)}`;
     } else {
       line.innerHTML = content;
     }
@@ -653,17 +666,17 @@ Telegram: <a href="https://t.me/amirjondev" target="_blank" rel="noopener norefe
 
     printTerm(cmd, true);
 
-    if (terminalCommands[c]) {
+    if (Object.prototype.hasOwnProperty.call(terminalCommands, c)) {
       const res = terminalCommands[c]();
       if (res) printTerm(res);
     } else if (c.startsWith("cat ")) {
-      printTerm(`cat: ${cmd.substring(4)}: Permission denied or file not found`);
+      printTerm(`cat: ${escapeHtml(cmd.substring(4))}: Permission denied or file not found`);
     } else if (c.startsWith("rm ") || c.startsWith("rmdir ")) {
       printTerm("Permission denied: Read-only filesystem.");
     } else if (c === "ls" || c === "dir") {
       printTerm("flag.txt  projects/  skills/  about.md  contact.sh");
     } else {
-      printTerm(`Command not found: "${cmd}". Type <span class="term-hl">help</span> for a list of commands.`);
+      printTerm(`Command not found: "${escapeHtml(cmd)}". Type <span class="term-hl">help</span> for a list of commands.`);
     }
   }
 

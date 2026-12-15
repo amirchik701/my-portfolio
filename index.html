@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2.2.1">
+  <link rel="stylesheet" href="/styles.css?v=2.3.0">
   <style>
     html, body { background: #050505; color: #f5f5f5; }
     html:not(.dark), html:not(.dark) body { background: #f6f6f4; color: #0a0a0a; }
@@ -101,6 +101,9 @@
       <span>amirjondev</span>
     </a>
     <div class="mobile-actions">
+      <button type="button" class="lang-toggle-btn orbit-btn" id="langToggleMobile" aria-label="Switch language / Сменить язык">
+        <span id="langMobileLabel">RU</span>
+      </button>
       <button type="button" class="theme-btn orbit-btn" id="themeToggleMobile" aria-label="Toggle theme">
         <svg class="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="12" cy="12" r="5"/>
@@ -152,8 +155,8 @@
       </div>
       <div class="hero-ticker" aria-hidden="true">
         <div class="hero-ticker-track">
-          <span>Full-Stack</span><span>Cybersecurity</span><span>AppSec</span><span>React &amp; Next.js</span><span>Node.js &amp; Python</span><span>OWASP Top 10</span><span>PostgreSQL</span><span>Docker</span><span>DevSecOps</span><span>CAVALIER</span><span>MARMO HUB</span><span>MARMO</span><span>AUSIDE</span><span>WORLDY</span><span>NEXUS</span><span>PRESTIGE ACADEMY</span><span>Tashkent</span><span>Available for hire</span>
-          <span>Full-Stack</span><span>Cybersecurity</span><span>AppSec</span><span>React &amp; Next.js</span><span>Node.js &amp; Python</span><span>OWASP Top 10</span><span>PostgreSQL</span><span>Docker</span><span>DevSecOps</span><span>CAVALIER</span><span>MARMO HUB</span><span>MARMO</span><span>AUSIDE</span><span>WORLDY</span><span>NEXUS</span><span>PRESTIGE ACADEMY</span><span>Tashkent</span><span>Available for hire</span>
+          <span>Full-Stack</span><span>Cybersecurity</span><span>AppSec</span><span>React &amp; Next.js</span><span>Node.js &amp; Python</span><span>OWASP Top 10</span><span>PostgreSQL</span><span>Docker</span><span>DevSecOps</span><span>MARMO HUB</span><span>MARMO</span><span>AUSIDE</span><span>WORLDY</span><span>NEXUS</span><span>PRESTIGE ACADEMY</span><span>Tashkent</span><span>Available for hire</span>
+          <span>Full-Stack</span><span>Cybersecurity</span><span>AppSec</span><span>React &amp; Next.js</span><span>Node.js &amp; Python</span><span>OWASP Top 10</span><span>PostgreSQL</span><span>Docker</span><span>DevSecOps</span><span>MARMO HUB</span><span>MARMO</span><span>AUSIDE</span><span>WORLDY</span><span>NEXUS</span><span>PRESTIGE ACADEMY</span><span>Tashkent</span><span>Available for hire</span>
         </div>
       </div>
     </section>
@@ -243,7 +246,7 @@
             </div>
             <div class="aw-card__copy">
               <h3 class="aw-card__title" data-i18n="about.c2.title">Коммерческие продукты</h3>
-              <p class="aw-card__text" data-i18n="about.c2.text">Cavalier, Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: живые проекты — интернет-магазин, B2B-система для сети магазинов, каталоги с админ-панелью, система управления академией.</p>
+              <p class="aw-card__text" data-i18n="about.c2.text">Marmo Hub, MARMO, AUSIDE, WORLDY, Prestige Academy: живые проекты — B2B-система для сети магазинов, каталоги с админ-панелью, система управления академией.</p>
             </div>
           </article>
           <article class="aw-card aw-card--art-bottom">
@@ -430,65 +433,19 @@
       <div class="aw-inner">
         <div class="aw-topbar">
           <span class="aw-mono" data-i18n="projects.label">КЕЙСЫ</span>
-          <span class="aw-mono">07</span>
+          <span class="aw-mono">06</span>
         </div>
         <header class="aw-head">
           <div>
             <p class="aw-label" data-i18n="projects.kicker">САЙТЫ И ПРИЛОЖЕНИЯ</p>
             <h2 class="aw-title" data-i18n="projects.title">Проекты</h2>
           </div>
-          <div class="projects-count-badge aw-mono">[ 06 / 07 PROD ]</div>
+          <div class="projects-count-badge aw-mono">[ 05 / 06 PROD ]</div>
         </header>
         <div class="aw-rule" aria-hidden="true"></div>
         <div class="proj-showcase-grid">
-          <!-- 01 CAVALIER -->
-          <article class="proj-card-showcase liquid-glass">
-            <div class="proj-media-wrap">
-              <a href="https://cavalier.uz/" target="_blank" rel="noopener noreferrer" class="proj-media-link" aria-label="Открыть CAVALIER" data-i18n-open="CAVALIER">
-                <picture>
-                  <source srcset="/assets/projects/cavalier.webp" type="image/webp">
-                  <img src="/assets/projects/cavalier.jpg" alt="CAVALIER - магазин мужской одежды" data-i18n-alt="proj.cavalier.alt" width="1200" height="750" loading="lazy" decoding="async">
-                </picture>
-                <div class="proj-media-overlay">
-                  <span class="proj-hover-badge">
-                    <span>Live Demo</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                  </span>
-                </div>
-              </a>
-            </div>
-            <div class="proj-info">
-              <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">01</span>
-                <span class="proj-type-badge">E-COMMERCE STORE</span>
-              </div>
-              <h3 class="proj-title">CAVALIER</h3>
-              <p class="proj-desc" data-i18n="proj.cavalier.text">Интернет-магазин мужской одежды в Ташкенте: каталог с размерами, корзина с заказом в Telegram, примерка и доставка за 60 минут. Русский и узбекский.</p>
-              <div class="proj-role-box">
-                <span class="proj-role-icon" aria-hidden="true">⚡</span>
-                <span class="proj-role-text" data-i18n="proj.cavalier.role">Роль: Полный цикл на Next.js: витрина и корзина, приём заявок, панель магазина (заказы, примерки, товары) и Telegram-бот для менеджера.</span>
-              </div>
-              <div class="proj-tags">
-                <span>Next.js 16</span>
-                <span>React 19</span>
-                <span>Tailwind CSS</span>
-                <span>PostgreSQL (Neon)</span>
-                <span>Telegram Bot</span>
-              </div>
-              <div class="proj-actions">
-                <a href="https://cavalier.uz/" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--primary">
-                  <span>Live demo</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-                </a>
-                <span class="proj-btn proj-btn--secondary proj-btn--static">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                  <span data-i18n="proj.private">Код закрыт</span>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 02 MARMO HUB -->
+          <!-- CAVALIER временно скрыт (2026-12-15): карточка сохранена в git-истории, коммит 38ab895 -->
+          <!-- 01 MARMO HUB -->
           <article class="proj-card-showcase liquid-glass">
             <div class="proj-media-wrap">
               <a href="https://marmo-hub.uz/" target="_blank" rel="noopener noreferrer" class="proj-media-link" aria-label="Открыть MARMO HUB" data-i18n-open="MARMO HUB">
@@ -506,7 +463,7 @@
             </div>
             <div class="proj-info">
               <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">02</span>
+                <span class="aw-mono proj-number">01</span>
                 <span class="proj-type-badge">B2B WAREHOUSE SYSTEM</span>
               </div>
               <h3 class="proj-title">MARMO HUB</h3>
@@ -535,7 +492,7 @@
             </div>
           </article>
 
-          <!-- 03 MARMO -->
+          <!-- 02 MARMO -->
           <article class="proj-card-showcase liquid-glass">
             <div class="proj-media-wrap">
               <a href="https://marmo.uz/" target="_blank" rel="noopener noreferrer" class="proj-media-link" aria-label="Открыть MARMO" data-i18n-open="MARMO">
@@ -553,7 +510,7 @@
             </div>
             <div class="proj-info">
               <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">03</span>
+                <span class="aw-mono proj-number">02</span>
                 <span class="proj-type-badge">COMMERCIAL PLATFORM</span>
               </div>
               <h3 class="proj-title">MARMO</h3>
@@ -582,7 +539,7 @@
             </div>
           </article>
 
-          <!-- 04 AUSIDE -->
+          <!-- 03 AUSIDE -->
           <article class="proj-card-showcase liquid-glass">
             <div class="proj-media-wrap">
               <a href="https://auside.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-media-link" aria-label="Открыть AUSIDE" data-i18n-open="AUSIDE">
@@ -600,7 +557,7 @@
             </div>
             <div class="proj-info">
               <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">04</span>
+                <span class="aw-mono proj-number">03</span>
                 <span class="proj-type-badge">B2B WHOLESALE PLATFORM</span>
               </div>
               <h3 class="proj-title">AUSIDE</h3>
@@ -628,7 +585,7 @@
             </div>
           </article>
 
-          <!-- 05 WORLDY -->
+          <!-- 04 WORLDY -->
           <article class="proj-card-showcase liquid-glass">
             <div class="proj-media-wrap">
               <a href="https://worldy-global.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-media-link" aria-label="Открыть WORLDY" data-i18n-open="WORLDY">
@@ -646,7 +603,7 @@
             </div>
             <div class="proj-info">
               <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">05</span>
+                <span class="aw-mono proj-number">04</span>
                 <span class="proj-type-badge">INTERACTIVE WEB APP</span>
               </div>
               <h3 class="proj-title">WORLDY</h3>
@@ -675,7 +632,7 @@
             </div>
           </article>
 
-          <!-- 06 NEXUS -->
+          <!-- 05 NEXUS -->
           <article class="proj-card-showcase liquid-glass">
             <div class="proj-media-wrap">
               <div class="proj-media-link">
@@ -687,7 +644,7 @@
             </div>
             <div class="proj-info">
               <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">06</span>
+                <span class="aw-mono proj-number">05</span>
                 <span class="proj-type-badge">NATIVE MACOS APP</span>
               </div>
               <h3 class="proj-title">NEXUS</h3>
@@ -716,7 +673,7 @@
             </div>
           </article>
 
-          <!-- 07 PRESTIGE ACADEMY -->
+          <!-- 06 PRESTIGE ACADEMY -->
           <article class="proj-card-showcase liquid-glass">
             <div class="proj-media-wrap">
               <a href="https://prestige-ielts-green.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-media-link" aria-label="Открыть Prestige Academy" data-i18n-open="Prestige Academy">
@@ -734,7 +691,7 @@
             </div>
             <div class="proj-info">
               <div class="proj-meta-bar">
-                <span class="aw-mono proj-number">07</span>
+                <span class="aw-mono proj-number">06</span>
                 <span class="proj-type-badge">ACADEMY MANAGEMENT SYSTEM</span>
               </div>
               <h3 class="proj-title">PRESTIGE ACADEMY</h3>
@@ -874,7 +831,7 @@
           </details>
           <details>
             <summary data-i18n="faq.4.q">Есть ли коммерческий опыт?</summary>
-            <p data-i18n="faq.4.a">Да, среди публичных работ — Cavalier (cavalier.uz), Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY и Prestige Academy. Реализован полный цикл от проектирования до развертывания в продакшене.</p>
+            <p data-i18n="faq.4.a">Да, среди публичных работ — Marmo Hub (marmo-hub.uz), MARMO (marmo.uz), AUSIDE, WORLDY и Prestige Academy. Реализован полный цикл от проектирования до развертывания в продакшене.</p>
           </details>
         </div>
       </div>
@@ -1013,10 +970,10 @@
   </div>
 
   <!-- FLOATING SCROLL TO TOP BUTTON -->
-  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Scroll to top" title="Наверх">
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Scroll to top" title="Наверх" data-i18n-title="top.hint">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="/script.js?v=2.2.1"></script>
+  <script src="/script.js?v=2.3.0"></script>
 </body>
 </html>
