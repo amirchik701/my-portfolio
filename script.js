@@ -89,6 +89,7 @@ const I18N = {
     "proj.open": "Открыть",
     "term.hint": "Терминал (Ctrl + ~ или ⌘ + K)",
     "top.hint": "Наверх",
+    "contact.cv": "Скачать CV (PDF)",
     "proj.private": "Код закрыт",
     "security.label": "БЕЗОПАСНОСТЬ",
     "security.title1": "Код, который",
@@ -231,6 +232,7 @@ const I18N = {
     "proj.open": "Open",
     "term.hint": "Terminal (Ctrl + ~ or ⌘ + K)",
     "top.hint": "Back to top",
+    "contact.cv": "Download CV (PDF)",
     "proj.private": "Private code",
     "security.label": "SECURITY",
     "security.title1": "Code that",
@@ -309,6 +311,7 @@ function applyLang() {
   });
   const langLabel = document.getElementById("langBtnLabel");
   if (langLabel) langLabel.textContent = currentLang.toUpperCase();
+  document.querySelectorAll("[data-cv-link]").forEach((a) => { a.href = `/cv-amirjon-tursunov-${currentLang}.pdf`; });
   const langMobileLabel = document.getElementById("langMobileLabel");
   if (langMobileLabel) langMobileLabel.textContent = currentLang.toUpperCase();
   document.title = currentLang === "en"
@@ -602,7 +605,7 @@ Core Competencies: Full-Stack Engineering, Secure Software Architecture (DevSecO
 Stack: React, Next.js, TypeScript, Node.js, Python, PostgreSQL, Docker, OWASP Top 10, Burp Suite<br>
 Key Projects: <a href="https://marmo-hub.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO HUB</a>, <a href="https://marmo.uz" target="_blank" rel="noopener noreferrer" class="term-link">MARMO (marmo.uz)</a>, <a href="https://auside.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">AUSIDE</a>, <a href="https://worldy-global.netlify.app" target="_blank" rel="noopener noreferrer" class="term-link">WORLDY</a>, NEXUS (macOS), <a href="https://prestige-ielts-green.vercel.app" target="_blank" rel="noopener noreferrer" class="term-link">PRESTIGE ACADEMY</a><br>
 Telegram: <a href="https://t.me/amirjondev" target="_blank" rel="noopener noreferrer" class="term-link">@amirjondev</a> · Email: <a href="mailto:tursunov.amir701@gmail.com" class="term-link">tursunov.amir701@gmail.com</a><br>
-<em>Contact via Telegram to request full PDF CV or discuss opportunities.</em>`,
+PDF CV: <a href="/cv-amirjon-tursunov-en.pdf" target="_blank" rel="noopener" class="term-link">English</a> · <a href="/cv-amirjon-tursunov-ru.pdf" target="_blank" rel="noopener" class="term-link">Русский</a>`,
 
     resume: () => terminalCommands.cv(),
 
