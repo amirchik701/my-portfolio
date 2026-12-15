@@ -10,7 +10,7 @@
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d2430; font-size: 9.4pt; line-height: 1.42; }
   a { color: inherit; text-decoration: none; }
-  .page { width: 210mm; height: 297mm; padding: 13mm 14mm 11mm; position: relative; overflow: hidden; }
+  .page { width: 210mm; height: 296mm; padding: 13mm 14mm 11mm; position: relative; overflow: hidden; }
   header { display: flex; gap: 16px; align-items: center; padding-bottom: 11px; border-bottom: 2px solid #0e1a2b; }
   .photo { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #e3e7ed; }
   .head-main { flex: 1; }
@@ -48,7 +48,7 @@ const D = {
     name: "Amirjon Tursunov",
     role: "Full-Stack Developer",
     facts: "3+ years in IT support · Information Security student · Tashkent",
-    h: { summary: "Profile", exp: "Experience", skills: "Skills", edu: "Education", langs: "Languages", more: "Portfolio" },
+    h: { summary: "Profile", exp: "Experience", skills: "Skills", edu: "Education & certificates", langs: "Languages", more: "Portfolio" },
     summary: "Over 3 years in technical support for a logistics (ELD) service: I onboard client companies and drivers, set up their accounts and integrations, and solve problems on the spot — on my own, on night shifts. In parallel I design and ship web products end-to-end, from the database and access rules to the interface and deployment. I am studying Information Security, so security is part of how I build from day one.",
     jobs: [
       { title: "Technical Support Specialist", org: "ELD service · logistics", date: "2023 — present", items: [
@@ -72,15 +72,15 @@ const D = {
       ["Tools", "Git / GitHub, Netlify, Vercel, Docker, Linux"],
       ["Work", "client communication, onboarding and training, troubleshooting, responsibility"],
     ],
-    edu: [["Vatan", "Information Security · 3rd year"]],
-    langs: "Uzbek — native<br>Russian — B1<br>English — B1",
+    edu: [["Vatan", "Information Security · 3rd year"], ["IELTS — 5.5", "English language certificate"]],
+    langs: "Uzbek — native<br>Russian — B1<br>English — B2 (IELTS 5.5)",
     more: "Projects with screenshots and live demos",
   },
   ru: {
     name: "Амирджон Турсунов",
     role: "Full-Stack разработчик",
     facts: "3+ года в IT-поддержке · студент «Информационной безопасности» · Ташкент",
-    h: { summary: "О себе", exp: "Опыт работы", skills: "Навыки", edu: "Образование", langs: "Языки", more: "Портфолио" },
+    h: { summary: "О себе", exp: "Опыт работы", skills: "Навыки", edu: "Образование и сертификаты", langs: "Языки", more: "Портфолио" },
     summary: "Больше 3 лет работаю в технической поддержке логистического ELD-сервиса: подключаю компании-клиентов и водителей, настраиваю учётные записи и интеграции, решаю проблемы на месте — самостоятельно, в ночную смену. Параллельно проектирую и запускаю веб-продукты целиком: от базы данных и прав доступа до интерфейса и выкладки. Учусь на «Информационной безопасности», поэтому защиту данных закладываю с первого дня.",
     jobs: [
       { title: "Специалист технической поддержки", org: "ELD-сервис · логистика", date: "2023 — сейчас", items: [
@@ -104,8 +104,8 @@ const D = {
       ["Инструменты", "Git / GitHub, Netlify, Vercel, Docker, Linux"],
       ["Работа с людьми", "общение с клиентами, подключение и обучение, поиск и решение проблем, ответственность"],
     ],
-    edu: [["Vatan", "Информационная безопасность · 3 курс"]],
-    langs: "Узбекский — родной<br>Русский — B1<br>Английский — B1",
+    edu: [["Vatan", "Информационная безопасность · 3 курс"], ["IELTS — 5.5", "сертификат по английскому языку"]],
+    langs: "Узбекский — родной<br>Русский — B1<br>Английский — B2 (IELTS 5.5)",
     more: "Проекты со скриншотами и живыми демо",
   },
 };
@@ -144,7 +144,7 @@ document.getElementById("root").innerHTML = `
     </div>
     <div>
       <h2>${d.h.edu}</h2>
-      ${d.edu.map(([a, b]) => `<div class="edu"><b>${esc(a)}</b><br><span>${esc(b)}</span></div>`).join("")}
+      ${d.edu.map(([a, b]) => `<div class="edu" style="margin-bottom:5px"><b>${esc(a)}</b><br><span>${esc(b)}</span></div>`).join("")}
       <h2>${d.h.langs}</h2>
       <div class="edu"><span>${d.langs}</span></div>
       <h2>${d.h.more}</h2>
