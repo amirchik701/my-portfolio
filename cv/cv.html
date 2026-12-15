@@ -8,38 +8,36 @@
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d2430; font-size: 9.6pt; line-height: 1.42; }
-  .page { width: 210mm; min-height: 297mm; padding: 15mm 15mm 12mm; position: relative; }
-  .page + .page { page-break-before: always; }
-  header { display: flex; gap: 16px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #0e1a2b; }
-  .photo { width: 28mm; height: 28mm; border: 2px solid #e3e7ed; border-radius: 50%; object-fit: cover; flex: none; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d2430; font-size: 9.4pt; line-height: 1.42; }
+  a { color: inherit; text-decoration: none; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 14mm 11mm; position: relative; overflow: hidden; }
+  header { display: flex; gap: 16px; align-items: center; padding-bottom: 11px; border-bottom: 2px solid #0e1a2b; }
+  .photo { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #e3e7ed; }
   .head-main { flex: 1; }
-  h1 { font-size: 25pt; letter-spacing: -0.02em; line-height: 1.05; color: #0e1a2b; }
+  h1 { font-size: 24pt; letter-spacing: -0.02em; line-height: 1.05; color: #0e1a2b; }
   .role { font-size: 11.5pt; color: #0369a1; font-weight: 600; margin-top: 4px; }
-  .contacts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 8.8pt; color: #3b4656; }
-  .contacts a { color: #3b4656; text-decoration: none; }
+  .facts { margin-top: 5px; font-size: 9pt; color: #2a3442; font-weight: 600; }
+  .contacts { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 8.7pt; color: #3b4656; }
   .contacts b { color: #0e1a2b; font-weight: 600; }
-  h2 { font-size: 8.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: #0369a1; margin: 14px 0 7px; }
-  .summary { font-size: 10pt; color: #2a3442; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
-  .skill b { display: block; font-size: 8.8pt; color: #0e1a2b; }
-  .skill span { font-size: 8.8pt; color: #3b4656; }
-  .proj { padding: 8px 0 8px; border-top: 1px solid #e3e7ed; break-inside: avoid; }
-  .proj:first-of-type { border-top: 0; padding-top: 0; }
-  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .proj-title { font-size: 10.6pt; font-weight: 700; color: #0e1a2b; }
-  .proj-title small { font-weight: 500; color: #5b6676; font-size: 8.6pt; margin-left: 6px; }
-  .proj-link { font-size: 8.6pt; color: #0369a1; text-decoration: none; white-space: nowrap; }
-  .proj p { margin-top: 2px; }
-  .proj .what { color: #2a3442; }
-  .proj .how { color: #3b4656; }
-  .tags { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
-  .tags span { font-size: 7.8pt; padding: 1px 6px; border-radius: 4px; background: #eef3f8; color: #24415e; }
-  ul.list { list-style: none; }
-  ul.list a { color: #0369a1; text-decoration: none; }
-  ul.list li { padding-left: 12px; position: relative; margin-bottom: 3px; }
+  h2 { font-size: 8.4pt; letter-spacing: 0.14em; text-transform: uppercase; color: #0369a1; margin: 12px 0 6px; }
+  .summary { font-size: 9.8pt; color: #2a3442; }
+  .job { margin-bottom: 9px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .job-title { font-size: 10.6pt; font-weight: 700; color: #0e1a2b; }
+  .job-org { font-size: 9.2pt; color: #3b4656; margin-top: 1px; }
+  .job-date { font-size: 8.8pt; color: #3b4656; white-space: nowrap; font-weight: 600; }
+  ul.list { list-style: none; margin-top: 4px; }
+  ul.list li { padding-left: 12px; position: relative; margin-bottom: 2.5px; }
   ul.list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: #0369a1; }
-  footer { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; font-size: 7.6pt; color: #8a94a3; display: flex; justify-content: space-between; }
+  ul.list li b { color: #0e1a2b; }
+  .link { color: #0369a1; }
+  .cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 22px; }
+  .skill { margin-bottom: 4px; }
+  .skill b { color: #0e1a2b; font-size: 8.8pt; }
+  .skill span { font-size: 8.8pt; color: #3b4656; }
+  .edu b { color: #0e1a2b; }
+  .edu span { color: #3b4656; font-size: 8.8pt; }
+  footer { position: absolute; left: 14mm; right: 14mm; bottom: 8mm; font-size: 7.6pt; color: #8a94a3; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
@@ -48,110 +46,76 @@
 const D = {
   en: {
     name: "Amirjon Tursunov",
-    role: "Middle Full-Stack Developer & Cybersecurity Specialist",
-    location: "Tashkent, Uzbekistan",
-    langs: "Languages: Russian, Uzbek, English",
-    h: { summary: "Summary", skills: "Skills", projects: "Selected projects", sec: "Security practice", contact: "Contact" },
-    summary: "Full-stack developer who builds and ships web products end-to-end: database design and access rules, server logic, interfaces, deployment. Six products in production or ready to demo — a B2B system for a retail network, an academy management system, e-commerce catalogs with admin panels, an educational platform, and a native macOS app. Security is built in from the start: row-level security in the database, input validation, secure headers, secrets kept on the server.",
+    role: "Full-Stack Developer",
+    facts: "3+ years in IT support · Information Security student · Tashkent",
+    h: { summary: "Profile", exp: "Experience", skills: "Skills", edu: "Education", langs: "Languages", more: "Portfolio" },
+    summary: "Over 3 years in technical support for a logistics (ELD) service: I onboard client companies and drivers, set up their accounts and integrations, and solve problems on the spot — on my own, on night shifts. In parallel I design and ship web products end-to-end, from the database and access rules to the interface and deployment. I am studying Information Security, so security is part of how I build from day one.",
+    jobs: [
+      { title: "Technical Support Specialist", org: "ELD service · logistics", date: "2023 — present", items: [
+        "<b>Client onboarding end-to-end:</b> agree on terms with new companies, set them up in the system — drivers, trucks, ELD devices — and launch their work.",
+        "<b>Driver support:</b> initial setup by phone, training on the electronic logbook, fixing logbook issues.",
+        "<b>Integrations:</b> issue API keys and view-only accounts for third-party services (e.g. Highway, insurance companies).",
+        "Run communication groups for each client's drivers and managers; handle company requests through to resolution.",
+        "Night shift (00:00–09:00): work independently, without a manager on hand.",
+      ]},
+      { title: "Full-Stack Developer", org: "Freelance and own products", date: "in parallel", items: [
+        "<b>Prestige Academy</b> — management system for an IELTS academy: 7 roles, timetable, finance and debts, risk radar, Telegram bot for parents. React, TypeScript, Supabase; access rules enforced by the database (RLS), covered by tests. <span class=\"link\">prestige-ielts-green.vercel.app</span>",
+        "<b>Marmo Hub</b> — B2B system for a network of tile stores: stock, search at partner stores, booking. Telegram Mini App. <span class=\"link\">marmo-hub.uz</span>",
+        "<b>MARMO</b> — tile catalog with a calculator, checkout, order tracking and admin panel. <span class=\"link\">marmo.uz</span>",
+        "Also: an educational platform (WORLDY), a B2B catalog (AUSIDE), a native macOS app (NEXUS, Swift).",
+      ]},
+    ],
     skills: [
-      ["Frontend", "React 18/19, TypeScript, Next.js, Vite, Tailwind CSS, PWA, Telegram Mini Apps"],
-      ["Backend & data", "Supabase (Postgres, RLS, Edge Functions), PostgreSQL, Node.js, Netlify Functions, REST APIs"],
-      ["Testing", "Vitest, Playwright (E2E), pgTAP (database tests), XCTest"],
-      ["Security", "OWASP Top 10, access control and RLS, CSP and secure headers, input validation, secrets management"],
-      ["DevOps", "Git / GitHub, CI/CD, Netlify, Vercel, Docker, Linux, Nginx"],
-      ["Native", "Swift 6, SwiftUI, AppKit (macOS)"],
+      ["Development", "React, TypeScript, Next.js, Node.js, Supabase / PostgreSQL, REST API, Swift"],
+      ["Quality", "Vitest, Playwright, database tests (pgTAP)"],
+      ["Security", "access control and RLS, OWASP Top 10, secure headers, secrets handling"],
+      ["Tools", "Git / GitHub, Netlify, Vercel, Docker, Linux"],
+      ["Work", "client communication, onboarding and training, troubleshooting, responsibility"],
     ],
-    projects: [
-      { t: "Prestige Academy", k: "IELTS academy management system", url: "prestige-ielts-green.vercel.app",
-        what: "Students, groups, timetable, lesson journal, homework, mock tests, finance and debts, leads. A risk radar flags students who may drop out; a Telegram bot keeps parents informed.",
-        how: "Built from scratch: React 19 + TypeScript, Supabase Postgres with RLS (permissions enforced by the database), 7 roles, Edge Functions, Telegram bot, RU/UZ/EN, Vitest and pgTAP tests.",
-        tags: ["React 19", "TypeScript", "Supabase + RLS", "Telegram Bot", "PWA", "Vitest + pgTAP"] },
-      { t: "Marmo Hub", k: "B2B warehouse system for a retail network", url: "marmo-hub.uz",
-        what: "For a network of tile and kitchen stores: warehouse stock, finding tiles at partner stores across the network, booking in a couple of taps.",
-        how: "Architecture and development: Telegram Mini App on React, Supabase Postgres with RLS, Edge Functions, Telegram sign-in, RU/UZ.",
-        tags: ["React + Vite", "Supabase", "PostgreSQL RLS", "Telegram Mini App", "Playwright E2E"] },
-      { t: "MARMO", k: "Tile & porcelain catalog", url: "marmo.uz",
-        what: "Material calculator by room size, cart with checkout, order-status page, admin panel for catalog, orders and leads.",
-        how: "Full cycle: React storefront, Supabase database and admin sign-in, Netlify serverless functions for orders and leads, CSV catalog import/export.",
-        tags: ["React 18 + Vite", "Supabase", "Netlify Functions"] },
-      { t: "WORLDY", k: "Interactive educational platform", url: "worldy-global.netlify.app",
-        what: "Learning routes, world map of countries, comparison, progress dashboard.",
-        how: "React 19 + TypeScript, D3 world map, lessons with quizzes, PWA, progress sync via Supabase, Vitest and Playwright tests.",
-        tags: ["React 19", "TypeScript", "D3", "PWA", "Vitest + Playwright"] },
-      { t: "NEXUS", k: "Native macOS app", url: "",
-        what: "An island on the MacBook notch in the spirit of Dynamic Island: current track from Apple Music, Spotify and YouTube, playback and volume controls.",
-        how: "Built from scratch: Swift 6 and SwiftUI, an AppKit window fitted to the notch, spring animations, geometry tests.",
-        tags: ["Swift 6", "SwiftUI", "AppKit", "XCTest"] },
-      { t: "AUSIDE", k: "B2B hardware catalog", url: "auside.netlify.app",
-        what: "Catalog with dynamic filtering, quick wholesale price requests.",
-        how: "Full cycle: catalog and filtering, wholesale quote flow, form input validation.",
-        tags: ["B2B", "Catalog engine", "Input validation"] },
-    ],
-    sec: [
-      "Access rules enforced in the database (Postgres RLS), tested with pgTAP — not only in the UI.",
-      "Secure HTTP headers and Content Security Policy on production sites; secrets kept server-side only.",
-      "Web security review against OWASP Top 10: XSS, CSRF, IDOR, broken access control; Burp Suite.",
-    ],
-    portfolio: "Portfolio with screenshots and live demos",
-    code: "Source code of client projects is private; walkthroughs on request.",
+    edu: [["Vatan", "Information Security · 3rd year"]],
+    langs: "Uzbek — native<br>Russian — B1<br>English — B1",
+    more: "Projects with screenshots and live demos",
   },
   ru: {
     name: "Амирджон Турсунов",
-    role: "Middle Full-Stack разработчик и специалист по кибербезопасности",
-    location: "Ташкент, Узбекистан",
-    langs: "Языки: русский, узбекский, английский",
-    h: { summary: "Кратко", skills: "Навыки", projects: "Проекты", sec: "Безопасность на практике", contact: "Контакты" },
-    summary: "Full-stack разработчик: делаю веб-продукты от начала до запуска — база данных и права доступа, серверная логика, интерфейс, выкладка. Шесть продуктов в работе или в демо — B2B-система для сети магазинов, система управления академией, каталоги с админ-панелью, образовательная платформа и нативное приложение для macOS. Безопасность закладываю с первого дня: права на уровне базы (RLS), проверка ввода, защитные заголовки, секреты только на сервере.",
+    role: "Full-Stack разработчик",
+    facts: "3+ года в IT-поддержке · студент «Информационной безопасности» · Ташкент",
+    h: { summary: "О себе", exp: "Опыт работы", skills: "Навыки", edu: "Образование", langs: "Языки", more: "Портфолио" },
+    summary: "Больше 3 лет работаю в технической поддержке логистического ELD-сервиса: подключаю компании-клиентов и водителей, настраиваю учётные записи и интеграции, решаю проблемы на месте — самостоятельно, в ночную смену. Параллельно проектирую и запускаю веб-продукты целиком: от базы данных и прав доступа до интерфейса и выкладки. Учусь на «Информационной безопасности», поэтому защиту данных закладываю с первого дня.",
+    jobs: [
+      { title: "Специалист технической поддержки", org: "ELD-сервис · логистика", date: "2023 — сейчас", items: [
+        "<b>Подключение клиентов под ключ:</b> согласую условия с новой компанией, завожу её в систему — водителей, траки, ELD-устройства — и запускаю работу.",
+        "<b>Поддержка водителей:</b> первичная настройка по звонку, обучение работе с электронным логбуком, решение проблем с логбуком.",
+        "<b>Интеграции:</b> выдаю API-ключи и аккаунты для просмотра сторонним сервисам (например, Highway, страховые компании).",
+        "Веду рабочие группы с водителями и менеджерами каждого клиента, довожу запросы компаний до решения.",
+        "Ночная смена (00:00–09:00): работаю самостоятельно, без руководителя рядом.",
+      ]},
+      { title: "Full-Stack разработчик", org: "Фриланс и собственные продукты", date: "параллельно", items: [
+        "<b>Prestige Academy</b> — система управления IELTS-академией: 7 ролей, расписание, финансы и долги, «радар риска», Telegram-бот для родителей. React, TypeScript, Supabase; права доступа проверяет сама база (RLS), покрыто тестами. <span class=\"link\">prestige-ielts-green.vercel.app</span>",
+        "<b>Marmo Hub</b> — B2B-система для сети магазинов плитки: остатки, поиск у партнёров, бронирование. Telegram Mini App. <span class=\"link\">marmo-hub.uz</span>",
+        "<b>MARMO</b> — каталог плитки с калькулятором, оформлением и статусом заказа, админ-панелью. <span class=\"link\">marmo.uz</span>",
+        "Также: образовательная платформа (WORLDY), B2B-каталог (AUSIDE), нативное приложение для macOS (NEXUS, Swift).",
+      ]},
+    ],
     skills: [
-      ["Фронтенд", "React 18/19, TypeScript, Next.js, Vite, Tailwind CSS, PWA, Telegram Mini Apps"],
-      ["Бэкенд и данные", "Supabase (Postgres, RLS, Edge Functions), PostgreSQL, Node.js, Netlify Functions, REST API"],
-      ["Тесты", "Vitest, Playwright (E2E), pgTAP (тесты базы), XCTest"],
-      ["Безопасность", "OWASP Top 10, разграничение доступа и RLS, CSP и защитные заголовки, проверка ввода, хранение секретов"],
-      ["DevOps", "Git / GitHub, CI/CD, Netlify, Vercel, Docker, Linux, Nginx"],
-      ["Нативная разработка", "Swift 6, SwiftUI, AppKit (macOS)"],
+      ["Разработка", "React, TypeScript, Next.js, Node.js, Supabase / PostgreSQL, REST API, Swift"],
+      ["Качество", "Vitest, Playwright, тесты базы данных (pgTAP)"],
+      ["Безопасность", "разграничение доступа и RLS, OWASP Top 10, защитные заголовки, хранение секретов"],
+      ["Инструменты", "Git / GitHub, Netlify, Vercel, Docker, Linux"],
+      ["Работа с людьми", "общение с клиентами, подключение и обучение, поиск и решение проблем, ответственность"],
     ],
-    projects: [
-      { t: "Prestige Academy", k: "система управления IELTS-академией", url: "prestige-ielts-green.vercel.app",
-        what: "Студенты, группы, расписание, журнал занятий, домашние задания, mock-тесты, финансы и долги, заявки. «Радар риска» показывает, кто может уйти; Telegram-бот сообщает родителям главное.",
-        how: "С нуля: React 19 и TypeScript, Supabase Postgres с RLS (права проверяет база), 7 ролей, Edge-функции, Telegram-бот, RU/UZ/EN, тесты Vitest и pgTAP.",
-        tags: ["React 19", "TypeScript", "Supabase + RLS", "Telegram Bot", "PWA", "Vitest + pgTAP"] },
-      { t: "Marmo Hub", k: "B2B-система для сети магазинов", url: "marmo-hub.uz",
-        what: "Для сети магазинов кафеля и кухни: остатки склада, поиск плитки у партнёров по сети, бронирование в пару нажатий.",
-        how: "Архитектура и разработка: Telegram Mini App на React, Supabase Postgres с RLS, Edge-функции, вход через Telegram, RU/UZ.",
-        tags: ["React + Vite", "Supabase", "PostgreSQL RLS", "Telegram Mini App", "Playwright E2E"] },
-      { t: "MARMO", k: "каталог плитки и керамогранита", url: "marmo.uz",
-        what: "Калькулятор расхода по размерам комнаты, корзина с оформлением заказа, страница статуса заказа, админ-панель для каталога, заказов и заявок.",
-        how: "Полный цикл: витрина на React, база и вход в админку на Supabase, серверные функции Netlify для заказов и заявок, импорт и экспорт каталога в CSV.",
-        tags: ["React 18 + Vite", "Supabase", "Netlify Functions"] },
-      { t: "WORLDY", k: "интерактивная образовательная платформа", url: "worldy-global.netlify.app",
-        what: "Учебные маршруты, карта стран, сравнение, дашборд прогресса.",
-        how: "React 19 и TypeScript, карта мира на D3, уроки с квизами, PWA, синхронизация прогресса через Supabase, тесты Vitest и Playwright.",
-        tags: ["React 19", "TypeScript", "D3", "PWA", "Vitest + Playwright"] },
-      { t: "NEXUS", k: "нативное приложение macOS", url: "",
-        what: "«Остров» на вырезе MacBook в духе Dynamic Island: текущий трек из Apple Music, Spotify и YouTube, управление воспроизведением и громкостью.",
-        how: "С нуля: Swift 6 и SwiftUI, окно AppKit точно по вырезу, пружинные анимации, тесты геометрии.",
-        tags: ["Swift 6", "SwiftUI", "AppKit", "XCTest"] },
-      { t: "AUSIDE", k: "B2B-каталог фурнитуры", url: "auside.netlify.app",
-        what: "Каталог с динамической фильтрацией, быстрый запрос оптовых цен.",
-        how: "Полный цикл: каталог и фильтры, запросы оптовых цен, проверка ввода в формах.",
-        tags: ["B2B", "Каталог", "Проверка ввода"] },
-    ],
-    sec: [
-      "Права доступа проверяет сама база (Postgres RLS), покрыты тестами pgTAP — не только в интерфейсе.",
-      "Защитные HTTP-заголовки и Content Security Policy на боевых сайтах; секреты только на сервере.",
-      "Проверка веб-приложений по OWASP Top 10: XSS, CSRF, IDOR, ошибки доступа; Burp Suite.",
-    ],
-    portfolio: "Портфолио со скриншотами и живыми демо",
-    code: "Код клиентских проектов закрыт; показываю на созвоне по запросу.",
+    edu: [["Vatan", "Информационная безопасность · 3 курс"]],
+    langs: "Узбекский — родной<br>Русский — B1<br>Английский — B1",
+    more: "Проекты со скриншотами и живыми демо",
   },
 };
-const lang = new URLSearchParams(location.search).get("lang") === "ru" ? "ru" : "en";
-const photo = new URLSearchParams(location.search).get("photo");
+const q = new URLSearchParams(location.search);
+const lang = q.get("lang") === "ru" ? "ru" : "en";
+const photo = q.get("photo");
 const d = D[lang];
 document.documentElement.lang = lang;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const proj = (p) => `<div class="proj"><div class="proj-head"><div class="proj-title">${esc(p.t)}<small>${esc(p.k)}</small></div>${p.url ? `<a class="proj-link" href="https://${p.url}">${p.url}</a>` : ""}</div><p class="what">${esc(p.what)}</p><p class="how">${esc(p.how)}</p><div class="tags">${p.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>`;
-const foot = (n) => `<footer><span>${esc(d.name)} · CV</span><span>amirjondev.uz · ${n}/2</span></footer>`;
+const job = (j) => `<div class="job"><div class="job-head"><div><div class="job-title">${esc(j.title)}</div><div class="job-org">${esc(j.org)}</div></div><div class="job-date">${esc(j.date)}</div></div><ul class="list">${j.items.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
 document.getElementById("root").innerHTML = `
 <div class="page">
   <header>
@@ -159,8 +123,8 @@ document.getElementById("root").innerHTML = `
     <div class="head-main">
       <h1>${esc(d.name)}</h1>
       <div class="role">${esc(d.role)}</div>
+      <div class="facts">${esc(d.facts)}</div>
       <div class="contacts">
-        <span>${esc(d.location)}</span>
         <a href="https://t.me/amirjondev"><b>Telegram</b> @amirjondev</a>
         <a href="mailto:tursunov.amir701@gmail.com">tursunov.amir701@gmail.com</a>
         <a href="https://amirjondev.uz"><b>amirjondev.uz</b></a>
@@ -171,24 +135,23 @@ document.getElementById("root").innerHTML = `
   </header>
   <h2>${d.h.summary}</h2>
   <p class="summary">${esc(d.summary)}</p>
-  <h2>${d.h.skills}</h2>
-  <div class="grid">${d.skills.map(([a, b]) => `<div class="skill"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
-  <h2>${d.h.projects}</h2>
-  ${d.projects.slice(0, 3).map(proj).join("")}
-  ${foot(1)}
-</div>
-<div class="page">
-  ${d.projects.slice(3).map(proj).join("")}
-  <h2>${d.h.sec}</h2>
-  <ul class="list">${d.sec.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-  <h2>${d.h.contact}</h2>
-  <ul class="list">
-    <li>Telegram: <a href="https://t.me/amirjondev">@amirjondev</a> · Email: <a href="mailto:tursunov.amir701@gmail.com">tursunov.amir701@gmail.com</a></li>
-    <li>${esc(d.portfolio)}: <a href="https://amirjondev.uz">amirjondev.uz</a></li>
-    <li>${esc(d.langs)}</li>
-    <li>${esc(d.code)}</li>
-  </ul>
-  ${foot(2)}
+  <h2>${d.h.exp}</h2>
+  ${d.jobs.map(job).join("")}
+  <div class="cols">
+    <div>
+      <h2>${d.h.skills}</h2>
+      ${d.skills.map(([a, b]) => `<div class="skill"><b>${esc(a)}:</b> <span>${esc(b)}</span></div>`).join("")}
+    </div>
+    <div>
+      <h2>${d.h.edu}</h2>
+      ${d.edu.map(([a, b]) => `<div class="edu"><b>${esc(a)}</b><br><span>${esc(b)}</span></div>`).join("")}
+      <h2>${d.h.langs}</h2>
+      <div class="edu"><span>${d.langs}</span></div>
+      <h2>${d.h.more}</h2>
+      <div class="edu"><span>${esc(d.more)}:</span> <a class="link" href="https://amirjondev.uz">amirjondev.uz</a></div>
+    </div>
+  </div>
+  <footer><span>${esc(d.name)} · CV</span><span>amirjondev.uz</span></footer>
 </div>`;
 </script>
 </body>
