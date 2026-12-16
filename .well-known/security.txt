@@ -1,0 +1,8 @@
+# Нашли уязвимость на amirjondev.uz? Напишите — отвечу быстро.
+# Found a vulnerability? Please report it privately.
+Contact: mailto:tursunov.amir701@gmail.com
+Contact: https://t.me/amirjondev
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: ru, en, uz
+Canonical: https://amirjondev.uz/.well-known/security.txt
+Policy: https://amirjondev.uz/#security

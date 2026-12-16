@@ -26,24 +26,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2.5.0">
+  <link rel="stylesheet" href="/styles.css?v=2.6.0">
   <link rel="stylesheet" href="/intro.css?v=1.0">
   <link rel="stylesheet" href="/fx.css?v=1.0">
-  <script>
-    // Вступительная анимация «Доступ разрешён»: один раз за визит. ?intro — показать снова (для проверки).
-    (function () {
-      try {
-        var force = /[?&]intro\b/.test(location.search);
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        if (!force && sessionStorage.getItem("introSeen")) return;
-        sessionStorage.setItem("introSeen", "1");
-        var r = document.documentElement;
-        r.classList.add("intro");
-        // страховка: если скрипт анимации не загрузился, шторка исчезнет сама
-        setTimeout(function () { r.classList.add("intro-ready", "intro-done"); }, 3000);
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/boot.js?v=1.0"></script>
   <style>
     html, body { background: #050505; color: #f5f5f5; }
     html:not(.dark), html:not(.dark) body { background: #f6f6f4; color: #0a0a0a; }
@@ -53,12 +39,6 @@
     .hero-cta svg { flex-shrink: 0; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM1ZPD66BM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TM1ZPD66BM');
-  </script>
 </head>
 <body>
   <div class="ambient-mesh" aria-hidden="true">
@@ -796,7 +776,7 @@
       <div class="aw-inner">
         <div class="section-head">
           <p class="aw-label" data-i18n="process.label">МОЙ ПРОЦЕСС</p>
-          <h2 class="aw-title" data-i18n="process.title">КАК Я РАБОТАЮ:</h2>
+          <h2 class="aw-title" data-i18n="process.title">КАК Я РАБОТАЮ</h2>
         </div>
         <div class="proc-layout">
           <ul class="proc-list" id="procList">
@@ -829,7 +809,7 @@
       <div class="aw-inner faq-grid">
         <div class="faq-info">
           <p class="aw-label" data-i18n="faq.label">ЧАСТО ЗАДАВАЕМЫЕ</p>
-          <h2 class="aw-title"><span data-i18n="faq.title">ВОПРОСЫ</span><br><span class="aw-soft" data-i18n="faq.title2">&amp; ответы</span></h2>
+          <h2 class="aw-title"><span data-i18n="faq.title">ВОПРОСЫ</span> <br><span class="aw-soft" data-i18n="faq.title2">&amp; ответы</span></h2>
           <p class="stack-desc" data-i18n="faq.hint">Нет ответа в списке? Напиши в Telegram, отвечаю сам.</p>
           <a class="hero-cta orbit-btn liquid-glass" href="https://t.me/amirjondev" target="_blank" rel="noopener noreferrer" data-i18n="faq.btn">Написать в Telegram</a>
         </div>
@@ -865,7 +845,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
               <span>Telegram @amirjondev</span>
             </a>
-            <a href="mailto:tursunov.amir701@gmail.com" class="contact-link-pill">
+            <a href="mailto:tursunov.amir701@gmail.com" class="contact-link-pill" data-copy-email>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
               <span>Email</span>
             </a>
@@ -920,7 +900,7 @@
         </div>
         <div>
           <p class="aw-mono" data-i18n="footer.contacts">Контакты</p>
-          <a href="mailto:tursunov.amir701@gmail.com">Email</a>
+          <a href="mailto:tursunov.amir701@gmail.com" data-copy-email>Email</a>
           <a href="https://t.me/amirjondev" target="_blank" rel="noopener noreferrer">Telegram</a>
           <a href="https://github.com/amirchik701" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
@@ -929,7 +909,14 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
         </a>
       </div>
-      <p class="footer-copy">© 2026 Tursunov Amir · amirjondev.uz</p>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Tursunov Amir · amirjondev.uz</p>
+        <p class="footer-meta">
+          <span class="footer-clock"><span class="footer-dot" aria-hidden="true"></span><span data-i18n="footer.local">Ташкент</span> <time id="tashkentTime">--:--</time> <span class="footer-tz">UTC+5</span></span>
+          <span class="footer-built" data-i18n="footer.built">Сделано с нуля: HTML, CSS, JS — без шаблонов и конструкторов</span>
+          <a class="footer-sec" href="/.well-known/security.txt">security.txt</a>
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -997,6 +984,6 @@
 
   <script src="/intro.js?v=1.0"></script>
   <script src="/fx.js?v=1.0"></script>
-  <script src="/script.js?v=2.5.0"></script>
+  <script src="/script.js?v=2.6.0"></script>
 </body>
 </html>

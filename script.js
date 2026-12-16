@@ -105,7 +105,7 @@ const I18N = {
     "sec.5.title": "Харденинг & Аудит",
     "sec.5.desc": "Практический опыт пентестинга (Burp Suite, SAST). Харденинг серверов Nginx и Linux, настройка SSL/TLS и защита API от DDoS и брутфорса.",
     "process.label": "МОЙ ПРОЦЕСС",
-    "process.title": "КАК Я РАБОТАЮ:",
+    "process.title": "КАК Я РАБОТАЮ",
     "step.1.title": "Анализ & Архитектура",
     "step.1.desc": "Исследуем бизнес-задачу, проектируем структуру системы, модель данных БД и карту угроз безопасности.",
     "step.2.title": "Full-Stack Разработка",
@@ -145,6 +145,9 @@ const I18N = {
     "footer.links": "Ссылки",
     "footer.contacts": "Контакты",
     "footer.send": "Написать в Telegram",
+    "footer.local": "Ташкент",
+    "footer.built": "Сделано с нуля: HTML, CSS, JS — без шаблонов и конструкторов",
+    "toast.email": "Почта скопирована: tursunov.amir701@gmail.com",
   },
   en: {
     skip: "Skip to content",
@@ -252,7 +255,7 @@ const I18N = {
     "sec.5.title": "Hardening & Testing",
     "sec.5.desc": "Hands-on penetration testing and vulnerability auditing (Burp Suite, SAST). Production hardening of Nginx/Linux environments, modern SSL/TLS suites, and rate limiting.",
     "process.label": "PROCESS",
-    "process.title": "HOW I WORK:",
+    "process.title": "HOW I WORK",
     "step.1.title": "Analysis & Architecture",
     "step.1.desc": "Evaluating business goals, designing system architecture, database models, and threat-modeling the application perimeter.",
     "step.2.title": "Full-Stack Engineering",
@@ -292,6 +295,9 @@ const I18N = {
     "footer.links": "Links",
     "footer.contacts": "Contacts",
     "footer.send": "Message on Telegram",
+    "footer.local": "Tashkent",
+    "footer.built": "Hand-built from scratch: HTML, CSS, JS — no templates, no builders",
+    "toast.email": "Email copied: tursunov.amir701@gmail.com",
   },
 };
 
@@ -331,6 +337,8 @@ function applyLang() {
 function applyTheme() {
   document.documentElement.classList.toggle("dark", currentTheme === "dark");
   localStorage.setItem("theme", currentTheme);
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = currentTheme === "dark" ? "#050505" : "#f6f6f4";
   document.querySelectorAll(".icon-sun, #themeIconSun").forEach((el) => {
     el.hidden = currentTheme !== "dark";
   });
@@ -772,3 +780,62 @@ PDF CV: <a href="/cv-amirjon-tursunov-en.pdf" target="_blank" rel="noopener" cla
   });
 })();
 
+
+// ── Мелочи, которые отличают аккуратный сайт ──────────────────────────────
+
+// Почта: по клику копируется в буфер (почтовая программа открывается как обычно) + подсказка
+(function () {
+  let toast;
+  function showToast(text) {
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.classList.remove("is-shown");
+    void toast.offsetWidth;
+    toast.classList.add("is-shown");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("is-shown"), 2600);
+  }
+  document.querySelectorAll("[data-copy-email]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const email = a.getAttribute("href").replace(/^mailto:/, "");
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(email).then(() => showToast(t("toast.email")), () => {});
+    });
+  });
+})();
+
+// Подвал: текущее время в Ташкенте (UTC+5) — видно, когда я на связи
+(function () {
+  const el = document.getElementById("tashkentTime");
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit", hour12: false });
+  const tick = () => {
+    const now = new Date();
+    el.textContent = fmt.format(now);
+    el.dateTime = now.toISOString();
+  };
+  tick();
+  setInterval(tick, 15000);
+})();
+
+// Для тех, кто открыл инструменты разработчика
+(function () {
+  try {
+    const big = "font:800 22px/1.2 monospace;color:#22d3ee;letter-spacing:2px";
+    const txt = "font:13px/1.6 monospace;color:#a3a3a3";
+    const hi = "font:600 13px/1.6 monospace;color:#f5f5f5";
+    console.log(
+      "%c> ACCESS GRANTED\n%cЗаглянули в код? Мне нравятся такие люди.\n" +
+        "Сайт написан вручную: без фреймворков, без inline-JS, строгий CSP.\n" +
+        "%cНанять / обсудить проект: https://t.me/amirjondev\n" +
+        "%cПодсказка: нажмите «>_ AmirOS» на сайте — там терминал.",
+      big, txt, hi, txt
+    );
+  } catch (e) {}
+})();
