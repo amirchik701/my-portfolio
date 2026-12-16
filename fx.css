@@ -1,0 +1,132 @@
+/* Анимации по месту (черновик): журнал защиты, сканер проектов, отправка формы. */
+
+/* ---------- 1. Журнал защиты (раздел «Безопасность») ---------- */
+.sec-log {
+  margin-top: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(5, 8, 12, 0.72);
+  overflow: hidden;
+  font-family: "JetBrains Mono", monospace;
+}
+.sec-log__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.sec-log__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #00f0ff;
+}
+.sec-log__live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
+  animation: fx-pulse 1.4s ease-in-out infinite;
+}
+@keyframes fx-pulse { 50% { opacity: 0.25; } }
+.sec-log__body {
+  height: calc(6 * 2.05em + 24px);
+  padding: 12px 16px;
+  font-size: clamp(11px, 1.25vw, 13.5px);
+  line-height: 2.05;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.sec-log__row {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  gap: 14px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.72);
+  animation: fx-row-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.sec-log__row span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
+.sec-log__time { color: rgba(255, 255, 255, 0.35); }
+.sec-log__verdict { font-weight: 700; letter-spacing: 0.04em; }
+.sec-log__verdict--blocked { color: #ff5c7a; }
+.sec-log__verdict--denied { color: #ffb347; }
+.sec-log__verdict--safe { color: #00f0ff; }
+@keyframes fx-row-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .sec-log__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .sec-log__time { display: none; }
+}
+html:not(.dark) .sec-log { background: #fff; border-color: rgba(10, 10, 10, 0.1); }
+html:not(.dark) .sec-log__bar { color: rgba(10, 10, 10, 0.55); border-color: rgba(10, 10, 10, 0.08); }
+html:not(.dark) .sec-log__live { color: #0077b6; }
+html:not(.dark) .sec-log__live::before { background: #0077b6; box-shadow: none; }
+html:not(.dark) .sec-log__row { color: rgba(10, 10, 10, 0.75); }
+html:not(.dark) .sec-log__time { color: rgba(10, 10, 10, 0.4); }
+html:not(.dark) .sec-log__verdict--blocked { color: #c8102e; }
+html:not(.dark) .sec-log__verdict--denied { color: #a15c00; }
+html:not(.dark) .sec-log__verdict--safe { color: #0077b6; }
+
+/* ---------- 2. Сканер по картинкам проектов ---------- */
+.proj-media-link { position: relative; overflow: hidden; }
+.proj-media-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #00f0ff 20%, #a78bfa 80%, transparent);
+  box-shadow: 0 0 18px 3px rgba(0, 240, 255, 0.5), 0 -60px 60px -20px rgba(0, 240, 255, 0.16);
+}
+@media (hover: hover) {
+  .proj-media-link:hover::after { animation: fx-scan 1.1s cubic-bezier(0.45, 0, 0.2, 1) both; }
+}
+.proj-media-link.is-scanned::after { animation: fx-scan 1.2s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both; }
+@keyframes fx-scan {
+  0% { transform: translateY(0); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(var(--scan-h, 400px)); opacity: 0; }
+}
+
+/* ---------- 3. Отправка формы в стиле терминала ---------- */
+.form-status.is-term {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.7);
+}
+.form-status .ok { color: #00f0ff; }
+.form-status .fail { color: #ff5c7a; }
+.form-status .done {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 9px;
+  background: #00f0ff;
+  color: #050505;
+  font-weight: 700;
+}
+.form-status .term-line { animation: fx-row-in 0.3s ease both; }
+html:not(.dark) .form-status.is-term { color: rgba(10, 10, 10, 0.75); }
+html:not(.dark) .form-status .ok { color: #0077b6; }
+html:not(.dark) .form-status .done { background: #0a0a0a; color: #f6f6f4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-log__row, .form-status .term-line { animation: none; }
+  .sec-log__live::before { animation: none; }
+  .proj-media-link::after { display: none; }
+}

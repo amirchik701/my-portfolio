@@ -4,22 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>404 · amirjondev.uz</title>
+  <title>404 · ACCESS DENIED · amirjondev.uz</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     html, body { margin: 0; height: 100%; background: #050505; color: #f5f5f5; font-family: Manrope, system-ui, -apple-system, sans-serif; }
-    main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; box-sizing: border-box; }
-    .code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: clamp(64px, 18vw, 140px); font-weight: 700; letter-spacing: -0.04em; margin: 0; }
-    p { margin: 0; color: #b5b5b5; font-size: 17px; line-height: 1.5; max-width: 420px; }
+    main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; box-sizing: border-box; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .req { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.5); max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .req b { color: #ff5c7a; font-weight: 700; }
+    .denied {
+      position: relative;
+      margin: 0;
+      font-size: clamp(34px, 9vw, 92px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ff5c7a;
+      text-shadow: 0 0 28px rgba(255, 92, 122, 0.35);
+    }
+    /* «глитч»: две цветные копии надписи на мгновение разъезжаются полосками */
+    .denied::before, .denied::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    .denied::before { color: #00f0ff; }
+    .denied::after { color: #a78bfa; }
+    .glitch .denied { animation: shake 0.6s steps(2) both; }
+    .glitch .denied::before { animation: slice-a 0.6s steps(1) both; }
+    .glitch .denied::after { animation: slice-b 0.6s steps(1) both; }
+    @keyframes shake {
+      0% { transform: translate(0); } 20% { transform: translate(-3px, 1px); } 40% { transform: translate(3px, -1px); }
+      60% { transform: translate(-2px, 0); } 80% { transform: translate(2px, 1px); } 100% { transform: translate(0); }
+    }
+    @keyframes slice-a {
+      0% { opacity: 1; clip-path: inset(10% 0 70% 0); transform: translate(-6px); }
+      25% { clip-path: inset(55% 0 20% 0); transform: translate(5px); }
+      50% { clip-path: inset(30% 0 45% 0); transform: translate(-4px); }
+      75% { clip-path: inset(75% 0 5% 0); transform: translate(3px); }
+      100% { opacity: 0; }
+    }
+    @keyframes slice-b {
+      0% { opacity: 1; clip-path: inset(60% 0 15% 0); transform: translate(6px); }
+      25% { clip-path: inset(5% 0 75% 0); transform: translate(-5px); }
+      50% { clip-path: inset(40% 0 35% 0); transform: translate(4px); }
+      75% { clip-path: inset(20% 0 60% 0); transform: translate(-3px); }
+      100% { opacity: 0; }
+    }
+    .code { margin: 0; font-size: 15px; letter-spacing: 0.3em; color: rgba(255, 255, 255, 0.4); }
+    p.msg { margin: 0; color: #b5b5b5; font-size: 17px; line-height: 1.5; max-width: 420px; }
     a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #f5f5f5; color: #050505; font-weight: 700; text-decoration: none; }
     a:focus-visible { outline: 2px solid #f5f5f5; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .glitch .denied, .glitch .denied::before, .glitch .denied::after { animation: none; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1 class="code">404</h1>
-    <p>Такой страницы нет.<br>This page doesn't exist.</p>
+    <p class="req mono" aria-hidden="true">GET <span id="path">/</span> → <b>404</b></p>
+    <h1 class="denied mono" data-text="ACCESS DENIED">ACCESS DENIED</h1>
+    <p class="code mono">ERROR 404</p>
+    <p class="msg">Такой страницы нет — или доступ к ней закрыт.<br>This page doesn't exist — or access is denied.</p>
     <a href="/">На главную · Home</a>
   </main>
+  <script>
+    // показать запрошенный адрес (как текст, без HTML) и проиграть «глитч» дважды
+    var path = location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    document.getElementById("path").textContent = path.slice(0, 80);
+    var b = document.body;
+    function glitch() { b.classList.remove("glitch"); void b.offsetWidth; b.classList.add("glitch"); }
+    setTimeout(glitch, 150);
+    setTimeout(glitch, 2600);
+  </script>
 </body>
 </html>

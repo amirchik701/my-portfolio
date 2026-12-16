@@ -137,6 +137,10 @@ const I18N = {
     "form.sending": "Отправка...",
     "form.ok": "Сообщение отправлено.",
     "form.err": "Не получилось отправить. Напиши в Telegram.",
+    "form.enc": "шифрую сообщение",
+    "form.tls": "отправляю по защищённому каналу (TLS)",
+    "form.done": "ДОСТАВЛЕНО",
+    "seclog.label": "пример: как мои приложения отвечают на атаки",
     "footer.blurb": "Middle Full-Stack Developer · Cybersecurity Specialist. Tashkent.",
     "footer.links": "Ссылки",
     "footer.contacts": "Контакты",
@@ -280,6 +284,10 @@ const I18N = {
     "form.sending": "Sending...",
     "form.ok": "Message sent.",
     "form.err": "Could not send. Write on Telegram instead.",
+    "form.enc": "encrypting message",
+    "form.tls": "sending over a secure channel (TLS)",
+    "form.done": "DELIVERED",
+    "seclog.label": "demo: how my apps respond to attacks",
     "footer.blurb": "Middle Full-Stack Developer · Cybersecurity Specialist. Tashkent.",
     "footer.links": "Links",
     "footer.contacts": "Contacts",
@@ -516,24 +524,34 @@ form?.addEventListener("submit", async (e) => {
   const original = t("form.send");
   submitBtn.textContent = t("form.sending");
   submitBtn.disabled = true;
-  formStatus.className = "form-status";
-  formStatus.textContent = "";
+  formStatus.className = "form-status is-term";
+  formStatus.innerHTML = "";
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const line = (html) => {
+    const el = document.createElement("div");
+    el.className = "term-line";
+    el.innerHTML = html;
+    formStatus.appendChild(el);
+    return el;
+  };
   try {
     const payload = JSON.stringify(Object.fromEntries(new FormData(form)));
-    const res = await fetch("https://api.web3forms.com/submit", {
+    line(`&gt; ${t("form.enc")} … <span class="ok">ok</span>`);
+    const sending = line(`&gt; ${t("form.tls")} …`);
+    const request = fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: payload,
     });
+    const [res] = await Promise.all([request, wait(700)]);
     if (!res.ok) throw new Error("fail");
     const data = await res.json();
     if (!data.success) throw new Error("fail");
-    formStatus.textContent = t("form.ok");
-    formStatus.classList.add("success");
+    sending.innerHTML += ' <span class="ok">ok</span>';
+    line(`<span class="done">✓ ${t("form.done")}</span> <span class="ok">${t("form.ok")}</span>`);
     form.reset();
   } catch (err) {
-    formStatus.textContent = t("form.err");
-    formStatus.classList.add("error");
+    line(`<span class="fail">✗ ${t("form.err")}</span>`);
   } finally {
     submitBtn.textContent = original;
     submitBtn.disabled = false;
